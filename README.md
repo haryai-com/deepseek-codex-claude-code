@@ -290,7 +290,7 @@ No. Codex and Claude Code also write documents, edit spreadsheets and make slide
 | 401 | (empty) | Missing or invalid key (`Invalid token`) | Check the key on the account page |
 | 400 | `model_not_found` | The model name is not available to your account | Use a model name from the table above |
 | 503 | `model_not_found` | The model is available to you but can't be served right now | Retry later |
-| 403 | `insufficient_user_quota` | Balance too low for this request | Top up, or buy a plan |
+| 403 | `insufficient_user_quota` | Balance too low for this request | Top up |
 | 429 | varies | The model provider is busy | Wait a few seconds and retry |
 | 5xx | varies | The model provider failed | Retry |
 
@@ -313,6 +313,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-11-27.
+Prices as of 2026-12-03.
 
-<!-- Generated on 2026-11-27 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-03 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->

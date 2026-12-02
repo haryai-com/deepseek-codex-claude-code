@@ -290,7 +290,7 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 | 401 | (empty) | Missing or invalid key (`Invalid token`) | Check the key on the account page |
 | 400 | `model_not_found` | The model name is not available to your account | Use a model name from the table above |
 | 503 | `model_not_found` | The model is available to you but can't be served right now | Retry later |
-| 403 | `insufficient_user_quota` | Balance too low for this request | Top up, or buy a plan |
+| 403 | `insufficient_user_quota` | Balance too low for this request | Top up |
 | 429 | varies | The model provider is busy | Wait a few seconds and retry |
 | 5xx | varies | The model provider failed | Retry |
 
@@ -313,6 +313,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-11-27。
+价格截至 2026-12-03。
 
-<!-- 2026-11-27 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-03 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
