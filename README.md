@@ -313,6 +313,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-12-03.
+Prices as of 2026-12-04.
 
-<!-- Generated on 2026-12-03 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-04 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
