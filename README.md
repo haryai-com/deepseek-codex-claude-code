@@ -145,7 +145,7 @@ The full guide is at https://haryai.com/en/help/setup. Read it first if anything
 
 ## Claude Desktop
 
-Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek. Cowork and Code then run on DeepSeek V4.1 Flash (`deepseek-flash`). The model menu keeps Claude's names; whichever you pick, DeepSeek answers. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
+Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek. Cowork and Code start on DeepSeek V4.1 Flash (`deepseek-flash`); the model menu lists `deepseek-flash`, `deepseek-v4-pro` and `MiniMax-M4` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
 
 Guide: [DeepSeek in Claude Desktop](https://haryai.com/en/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
@@ -237,7 +237,7 @@ In Claude Code, yes: only the entries above change. In Codex, your earlier sessi
 
 ### Can I use DeepSeek in Claude Desktop without CC Switch?
 
-No. Claude Desktop only accepts Claude's model names, so a DeepSeek model needs the mapping CC Switch creates. The model that answers is DeepSeek V4.1 Flash (`deepseek-flash`).
+No. Claude Desktop only accepts Claude's model names, so a DeepSeek model needs the mapping CC Switch creates. Claude Desktop starts on DeepSeek V4.1 Flash (`deepseek-flash`).
 
 ### DeepSeek V4 Pro or V4.1 Flash?
 

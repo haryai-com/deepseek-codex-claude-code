@@ -145,7 +145,7 @@ Claude Code：
 
 ## Claude Desktop
 
-Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek。配好后 Cowork 和 Code 都跑在 DeepSeek V4.1 Flash（`deepseek-flash`）上。模型菜单里还是 Claude 的名字，不管选哪个，回答的都是 DeepSeek。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
+Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash（`deepseek-flash`），模型菜单里按各自的名字列出 `deepseek-flash`、`deepseek-v4-pro`、`MiniMax-M4`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
 
 详见 [在 Claude Desktop 里用 DeepSeek](https://haryai.com/zh/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -237,7 +237,7 @@ Claude Code 里都在，只有上面那些条目会变。Codex 切换之后，�
 
 ### Claude Desktop 不用 CC Switch 能配吗？
 
-不能。Claude Desktop 只认 Claude 的模型名，要用 DeepSeek，得靠 CC Switch 建的对应关系。回答的模型是 DeepSeek V4.1 Flash（`deepseek-flash`）。
+不能。Claude Desktop 只认 Claude 的模型名，要用 DeepSeek，得靠 CC Switch 建的对应关系。Claude Desktop 默认用 DeepSeek V4.1 Flash（`deepseek-flash`）。
 
 ### DeepSeek V4 Pro 和 V4.1 Flash 选哪个？
 
