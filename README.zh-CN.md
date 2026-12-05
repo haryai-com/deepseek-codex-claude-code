@@ -73,7 +73,7 @@ model_catalog_url = "https://api.haryai.com/v1/models"
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | 后台的小任务，比如给会话起名字。 |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | 子代理也跑在 DeepSeek 上。 |
 | `CLAUDE_CODE_EFFORT_LEVEL` | `max` | 每个任务都用最深的思考强度。 |
-| `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` | 对话接近 76.8 万 token 时才压缩，而不是 20 万就压缩。 |
+| `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` | 对话接近 768K token 时才压缩，而不是 200K 就压缩。 |
 | `CLAUDE_CODE_DISABLE_ARTIFACT` | `1` | 关掉 Artifact 工具，DeepSeek 不接受它。 |
 
 想用 DeepSeek V4 Pro，把三条主模型设置里的 `deepseek-flash` 改成 `deepseek-v4-pro`，`[1m]` 保留。V4 Pro 只收文字，截图会被跳过。
@@ -313,6 +313,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-04。
+价格截至 2026-12-06。
 
-<!-- 2026-12-04 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-06 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
