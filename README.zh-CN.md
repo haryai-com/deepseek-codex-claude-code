@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-在 [HaryAI](https://haryai.com/zh/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code) 用 DeepSeek V4.1 Flash 和 DeepSeek V4 Pro，价格是 DeepSeek 官方价 45 折。一个 HaryAI 的 key 可以用在 Codex、Claude Code、Claude Desktop，以及任何能填 API key 和接口地址的工具里。不用注册 DeepSeek 账号。
+在 [HaryAI](https://haryai.com/zh/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code) 用 DeepSeek V4.1 Flash 和 DeepSeek V4 Pro，价格是 DeepSeek 官方价 45 折。可以用在 Codex、Claude Code、Claude Desktop，以及任何能填 API key 和接口地址的工具里。不用注册 DeepSeek 账号。
 
 这个仓库放的是每个工具可以直接粘贴的配置、和 DeepSeek 官方价的对比，还有常见问题的回答。完整接口文档见 [docs/api.md](https://haryai.com/docs/api.md)。
 
@@ -195,19 +195,7 @@ curl https://api.haryai.com/v1/chat/completions \
 
 可以充 $10 / $25 / $50 / $100 / $250，余额自购买起 6 个月内有效。新账号验证邮箱后送 $0.35 余额，可以先试用。价格以美元计，结账时 Stripe 会显示你所在地货币的金额。
 
-### DeepSeek Coding Plan 月卡
-
-按月付费，用量按 DeepSeek 官方价计算。
-
-| 套餐 | 价格 | 包含用量（按 DeepSeek 官方价算） | 相当于 |
-|---|---|---|---|
-| Lite | 每月 $20 | $50 | 官方价 40 折 |
-| Plus | 每月 $50 | $135 | 官方价 37 折 |
-| Pro | 每月 $100 | $300 | 官方价 33 折 |
-
-每期 30 天，关掉续费之前每月自动续费，没用完的用量到期作废。随时可以取消，当前 30 天的周期结束前还能继续用。有 Coding Plan 时先扣 Coding Plan，用完再扣余额。
-
-完整价格表见 [DeepSeek API 价格](https://haryai.com/zh/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)、[DeepSeek Coding Plan](https://haryai.com/zh/deepseek-coding-plan?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
+完整价格表见 [DeepSeek API 价格](https://haryai.com/zh/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
 ## 常见问题
 
@@ -259,14 +247,6 @@ DeepSeek V4.1 Flash 支持图片输入，DeepSeek V4 Pro 不支持。
 
 有。写信到 support@haryai.com，可以直充，折扣更多。
 
-### 选月卡还是按量付费？
-
-几乎每天都用、用量稳定，选 Coding Plan 月卡更划算，比如 Lite 每月 $20，包含按 DeepSeek 官方价算的 $50 用量。用量忽高忽低，选按量付费，$10 起充，用多少扣多少。
-
-### Coding Plan 能用在我自己的应用和别的工具里吗？
-
-能。用你的 key 发出的 DeepSeek 请求，不管来自哪个工具或代码，都算在套餐里。有 Coding Plan 先扣 Coding Plan，用完再扣余额。视频只从余额扣费。
-
 ### 余额会过期吗？
 
 充值起 6 个月内有效，需要延期可以联系 HaryAI。
@@ -294,7 +274,7 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 | 429 | varies | The model provider is busy | Wait a few seconds and retry |
 | 5xx | varies | The model provider failed | Retry |
 
-401 是 key 缺失或无效，到我的账户里重新复制；`model_not_found` 返回 400 是模型名不对，返回 503 是暂时用不了，稍后重试；403 `insufficient_user_quota` 是余额不够，充值或买 Coding Plan；429 是模型服务商繁忙，过几秒重试。错误信息结尾有 `(request id: …)`，问失败的请求时把这个 id 发到 support@haryai.com。
+401 是 key 缺失或无效，到我的账户里重新复制；`model_not_found` 返回 400 是模型名不对，返回 503 是暂时用不了，稍后重试；403 `insufficient_user_quota` 是余额不够，充值；429 是模型服务商繁忙，过几秒重试。错误信息结尾有 `(request id: …)`，问失败的请求时把这个 id 发到 support@haryai.com。
 
 ## 相关
 
@@ -305,7 +285,7 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 ## 链接
 
 - [在 Codex 里用 DeepSeek](https://haryai.com/zh/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[在 Claude Code 里用 DeepSeek](https://haryai.com/zh/deepseek-claude-code?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[在 Claude Desktop 里用 DeepSeek](https://haryai.com/zh/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[配置指南](https://haryai.com/zh/help/setup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
-- [DeepSeek API 价格](https://haryai.com/zh/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[DeepSeek Coding Plan](https://haryai.com/zh/deepseek-coding-plan?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[V4 Pro 和 V4.1 Flash 对比](https://haryai.com/zh/deepseek-v4-pro-vs-flash?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
+- [DeepSeek API 价格](https://haryai.com/zh/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[V4 Pro 和 V4.1 Flash 对比](https://haryai.com/zh/deepseek-v4-pro-vs-flash?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
 - [在你的应用里调用 DeepSeek API](https://haryai.com/zh/deepseek-api?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)，[注册](https://haryai.com/zh/signup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
 - [对话接口文档](https://haryai.com/docs/api.md)，[llms.txt](https://haryai.com/llms.txt)
 

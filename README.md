@@ -2,7 +2,7 @@
 
 [中文](README.zh-CN.md)
 
-Use DeepSeek V4.1 Flash and DeepSeek V4 Pro through [HaryAI](https://haryai.com/en/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code) at 55% off DeepSeek's official price. One HaryAI key works in Codex, Claude Code, Claude Desktop and any tool that takes an API key and base URL. You don't need a DeepSeek account.
+Use DeepSeek V4.1 Flash and DeepSeek V4 Pro through [HaryAI](https://haryai.com/en/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code) at 55% off DeepSeek's official price. It works in Codex, Claude Code, Claude Desktop and any tool that takes an API key and base URL. You don't need a DeepSeek account.
 
 This repo has the config to paste for each tool, the prices next to DeepSeek's own, and answers to common questions. The full API reference is [docs/api.md](https://haryai.com/docs/api.md).
 
@@ -195,19 +195,7 @@ US dollars per 1M tokens. On HaryAI input and output cost 45% of DeepSeek's offi
 
 Top up $10 / $25 / $50 / $100 / $250. A balance can be used for 6 months after purchase. A verified new account gets $0.35 of balance to try it. Prices are in US dollars; Stripe shows the amount in your own currency at checkout.
 
-### DeepSeek Coding Plan
-
-A monthly plan. Usage is counted at DeepSeek's official prices.
-
-| Plan | Price | Usage included (at DeepSeek's official prices) | Off the official price |
-|---|---|---|---|
-| Lite | $20 a month | $50 | 60% off |
-| Plus | $50 a month | $135 | 63% off |
-| Pro | $100 a month | $300 | 67% off |
-
-A plan lasts 30 days and renews until you turn renewal off; unused usage expires at the end. You can cancel anytime and keep using it until the current 30-day period ends. With a plan, the plan is used first, then your balance.
-
-Full tables: [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [DeepSeek Coding Plan](https://haryai.com/en/deepseek-coding-plan?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
+Full tables: [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
 ## Questions
 
@@ -259,14 +247,6 @@ On HaryAI: DeepSeek V4.1 Flash input $0.135, output $0.54, input cache hit $0.00
 
 Yes. Write to support@haryai.com for a direct top-up at a bigger discount.
 
-### Coding Plan or pay as you go?
-
-If you use it most days, the Coding Plan costs less: Lite is $20 a month for $50 of usage at DeepSeek's official prices. If your usage goes up and down, top up only what you need, from $10.
-
-### Does the Coding Plan cover my own app and other tools?
-
-Yes. DeepSeek requests sent with your key count toward the plan, whichever tool or code sends them. A plan is used first, then your balance. Video is paid from the balance only.
-
 ### Does my balance expire?
 
 It stays usable for 6 months after you add it. Ask for more time if you need it.
@@ -305,7 +285,7 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 ## Links
 
 - [DeepSeek in Codex](https://haryai.com/en/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [DeepSeek in Claude Code](https://haryai.com/en/deepseek-claude-code?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [DeepSeek in Claude Desktop](https://haryai.com/en/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [Setup guide](https://haryai.com/en/help/setup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
-- [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [DeepSeek Coding Plan](https://haryai.com/en/deepseek-coding-plan?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [V4 Pro vs V4.1 Flash](https://haryai.com/en/deepseek-v4-pro-vs-flash?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
+- [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [V4 Pro vs V4.1 Flash](https://haryai.com/en/deepseek-v4-pro-vs-flash?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
 - [DeepSeek API in your app](https://haryai.com/en/deepseek-api?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code), [Sign up](https://haryai.com/en/signup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)
 - [Chat API reference](https://haryai.com/docs/api.md), [llms.txt](https://haryai.com/llms.txt)
 
