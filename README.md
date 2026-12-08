@@ -15,6 +15,7 @@ This repo has the config to paste for each tool, the prices next to DeepSeek's o
 | Context | 1M | 1M |
 | Max output | 384K | 384K |
 | Image input | Yes | No |
+| API formats | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages |
 
 `deepseek-v4-flash` is retired. The name still works and is served by DeepSeek V4.1 Flash.
 
@@ -293,6 +294,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-12-06.
+Prices as of 2026-12-09.
 
-<!-- Generated on 2026-12-06 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-09 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->

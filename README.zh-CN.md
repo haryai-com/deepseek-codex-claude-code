@@ -15,6 +15,7 @@
 | 上下文 | 1M | 1M |
 | 最长输出 | 384K | 384K |
 | 图片输入 | 支持 | 不支持 |
+| 接口格式 | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages |
 
 `deepseek-v4-flash` 已经下线，这个模型名还能用，由 DeepSeek V4.1 Flash 回答。
 
@@ -293,6 +294,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-06。
+价格截至 2026-12-09。
 
-<!-- 2026-12-06 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-09 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
