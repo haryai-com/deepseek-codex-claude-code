@@ -163,6 +163,8 @@ CC Switch is a free app that switches Codex, Claude Code and Claude Desktop betw
 1. On your HaryAI account page, press Show next to your key, then Import for Codex, Claude Code or Claude Desktop.
 2. CC Switch opens. Confirm, switch the tool to HaryAI, and restart the tool.
 
+Codex starts on DeepSeek V4.1 Flash. For DeepSeek V4 Pro, open Codex in CC Switch, press the pencil on the HaryAI card, type `deepseek-v4-pro` under Default Model and press Save, then reopen Codex. Codex's own model menu says Custom; leave it, because a model picked there goes to OpenAI and fails.
+
 It writes only the settings it needs. To undo it, switch the tool back to your previous provider in CC Switch. Guide: [Setup guide](https://haryai.com/en/help/setup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
 ## Other tools and your own code
@@ -300,6 +302,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-12-09.
+Prices as of 2026-12-11.
 
-<!-- Generated on 2026-12-09 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-11 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->

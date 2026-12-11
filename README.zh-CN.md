@@ -163,6 +163,8 @@ CC Switch 是一个免费应用，用来切换 Codex、Claude Code 和 Claude De
 1. 在 HaryAI 的我的账户里点 key 旁边的「显示」，再点「导入到 Codex」「导入到 Claude Code」或「导入到 Claude Desktop」。
 2. CC Switch 会打开，确认后把这个工具切到 HaryAI，再重启它。
 
+Codex 默认用 DeepSeek V4.1 Flash。想用 DeepSeek V4 Pro，就在 CC Switch 里打开 Codex，点 HaryAI 卡片上的铅笔按钮，在「默认模型」里填 `deepseek-v4-pro`，点「保存」，再重新打开 Codex。Codex 自己的模型菜单显示「自定义」，不用管它：在那里选的模型会发到 OpenAI，请求会失败。
+
 它只写入需要的设置。想改回去，在 CC Switch 里把工具切回原来的服务就行。详见 [配置指南](https://haryai.com/zh/help/setup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
 ## 其他工具和你自己的代码
@@ -300,6 +302,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-09。
+价格截至 2026-12-11。
 
-<!-- 2026-12-09 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-11 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
