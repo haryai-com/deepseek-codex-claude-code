@@ -100,8 +100,8 @@ Codex：
 请帮我把这台电脑上的 Codex 配置成使用 HaryAI。
 完整的配置说明在 https://haryai.com/zh/docs/codex，有拿不准的地方先读这一页。
 
-1. 先备份 ~/.codex/config.toml（复制成 ~/.codex/config.toml.bak）。如果这个文件不存在，就新建一个。
-2. 加入下面这些设置。已经有同名设置的，只改它的值；其他设置都不要动。
+1. 先备份 ~/.codex/config.toml（复制成 ~/.codex/config.toml.bak）。如果 ~/.codex/config.toml.bak 已经存在，就保留它，不要覆盖。如果 ~/.codex/config.toml 不存在，就新建一个。
+2. 把下面这些设置合并进这个文件。已经有同名设置的，只改它的值。第一个方括号标题之前的那几行设置，也要放在文件里第一个方括号标题的前面。方括号标题（比如 [features]）在文件里只能出现一次：文件里已经有这个标题的，把设置加到它下面，不要再写一遍。其他设置都不要动，最后确认文件是有效的 TOML。
 
 ```toml
 model = "deepseek-flash"
@@ -135,7 +135,7 @@ Claude Code：
 请帮我把这台电脑上的 Claude Code 配置成使用 HaryAI。
 完整的配置说明在 https://haryai.com/zh/docs/claude-code，有拿不准的地方先读这一页。
 
-1. 先备份 ~/.claude/settings.json（复制成 ~/.claude/settings.json.bak）。如果这个文件不存在，就新建一个，内容只写 {}。
+1. 先备份 ~/.claude/settings.json（复制成 ~/.claude/settings.json.bak）。如果 ~/.claude/settings.json.bak 已经存在，就保留它，不要覆盖。如果 ~/.claude/settings.json 不存在，就新建一个，内容只写 {}。
 2. 把下面这些条目加进文件里的 "env"。已经有同名条目的，只改它的值；其他设置都不要动，保持文件是合法的 JSON。
 
 ```json

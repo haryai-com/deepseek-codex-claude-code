@@ -100,8 +100,8 @@ Codex:
 Set up Codex on this computer to use HaryAI.
 The full guide is at https://haryai.com/en/docs/codex. Read it first if anything is unclear.
 
-1. Back up ~/.codex/config.toml (copy it to ~/.codex/config.toml.bak). If it doesn't exist, create it.
-2. Add these settings. If a setting with the same name is already there, change its value. Leave everything else as it is.
+1. Back up ~/.codex/config.toml (copy it to ~/.codex/config.toml.bak). If ~/.codex/config.toml.bak already exists, leave it as it is. If ~/.codex/config.toml doesn't exist, create it.
+2. Merge these settings into it. If a setting with the same name is already there, change its value. Settings above the first [section] here go above the file's first [section]. Each [section] (e.g. [features]) must appear only once: if it's already in the file, add to it instead of writing it again. Leave everything else as it is, and make sure the result is valid TOML.
 
 ```toml
 model = "deepseek-flash"
@@ -135,7 +135,7 @@ Claude Code:
 Set up Claude Code on this computer to use HaryAI.
 The full guide is at https://haryai.com/en/docs/claude-code. Read it first if anything is unclear.
 
-1. Back up ~/.claude/settings.json (copy it to ~/.claude/settings.json.bak). If it doesn't exist, create it containing {}.
+1. Back up ~/.claude/settings.json (copy it to ~/.claude/settings.json.bak). If ~/.claude/settings.json.bak already exists, leave it as it is. If ~/.claude/settings.json doesn't exist, create it containing {}.
 2. Add the entries below to the "env" object in that file. If an entry with the same name is already there, change its value. Keep every other setting, and keep the file valid JSON.
 
 ```json
