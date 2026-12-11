@@ -124,8 +124,9 @@ extract_model = "deepseek-flash"
 consolidation_model = "deepseek-flash"
 ```
 
-3. Then tell me to quit Codex completely, reopen it, and send a short message to check that it answers.
-4. Also tell me how to undo this: put the backup back and reopen Codex.
+3. Install the HaryAI plugin, which makes images and videos (Codex's own image tool doesn't work on HaryAI): run {codexMarketplace}, then {codexAdd}. If either fails (for example the codex command isn't found, or git is missing), download {zip}, unzip it, and copy the two folders in its skills folder (haryai-media and haryai-models) into ~/.codex/skills. Then create the file ~/.haryai/key containing only the key from the settings above, without quotes, as plain text (UTF-8). The plugin reads the key from there.
+4. Then tell me to quit Codex completely, reopen it, and send a short message to check that it answers.
+5. Also tell me how to undo this: put the backup back, run {codexRemove} (or delete haryai-media and haryai-models from ~/.codex/skills) and reopen Codex. If no other agent here uses HaryAI, also delete ~/.haryai/key.
 ````
 
 Claude Code:

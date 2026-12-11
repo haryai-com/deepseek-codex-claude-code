@@ -124,8 +124,9 @@ extract_model = "deepseek-flash"
 consolidation_model = "deepseek-flash"
 ```
 
-3. 最后告诉我：完全退出 Codex 再重新打开，发一条简短的消息，看有没有回复。
-4. 再告诉我怎么改回去：用备份文件恢复，然后重新打开 Codex。
+3. 安装 HaryAI 插件，用来出图和出视频（Codex 自带的图片工具在 HaryAI 上用不了）：运行 {codexMarketplace}，再运行 {codexAdd}。如果其中一步失败（比如找不到 codex 命令，或者没有 git），就下载 {zip} 并解压，把里面 skills 文件夹下的两个文件夹（haryai-media 和 haryai-models）复制到 ~/.codex/skills。然后新建 ~/.haryai/key 这个文件，里面只写上面配置里的 key，不带引号，存成纯文本（UTF-8）。插件会从这里读取 key。
+4. 最后告诉我：完全退出 Codex 再重新打开，发一条简短的消息，看有没有回复。
+5. 再告诉我怎么改回去：用备份文件恢复，运行 {codexRemove}（或者从 ~/.codex/skills 删除 haryai-media 和 haryai-models），然后重新打开 Codex。如果这台电脑上没有别的 Agent 在用 HaryAI，再删除 ~/.haryai/key。
 ````
 
 Claude Code：
