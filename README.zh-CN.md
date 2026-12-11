@@ -98,7 +98,7 @@ Codex：
 
 ````text
 请帮我把这台电脑上的 Codex 配置成使用 HaryAI。
-完整的配置说明在 https://haryai.com/zh/help/setup，有拿不准的地方先读这一页。
+完整的配置说明在 https://haryai.com/zh/docs/codex，有拿不准的地方先读这一页。
 
 1. 先备份 ~/.codex/config.toml（复制成 ~/.codex/config.toml.bak）。如果这个文件不存在，就新建一个。
 2. 加入下面这些设置。已经有同名设置的，只改它的值；其他设置都不要动。
@@ -124,16 +124,16 @@ extract_model = "deepseek-flash"
 consolidation_model = "deepseek-flash"
 ```
 
-3. 安装 HaryAI 插件，用来出图和出视频（Codex 自带的图片工具在 HaryAI 上用不了）：运行 {codexMarketplace}，再运行 {codexAdd}。如果其中一步失败（比如找不到 codex 命令，或者没有 git），就下载 {zip} 并解压，把里面 skills 文件夹下的两个文件夹（haryai-media 和 haryai-models）复制到 ~/.codex/skills。然后新建 ~/.haryai/key 这个文件，里面只写上面配置里的 key，不带引号，存成纯文本（UTF-8）。插件会从这里读取 key。
+3. 安装 HaryAI 插件，用来出图和出视频（Codex 自带的图片工具在 HaryAI 上用不了）：运行 codex plugin marketplace add haryai-com/plugins，再运行 codex plugin add haryai@haryai。如果其中一步失败（比如找不到 codex 命令，或者没有 git），就下载 https://github.com/haryai-com/plugins/archive/refs/heads/main.zip 并解压，把里面 skills 文件夹下的两个文件夹（haryai-media 和 haryai-models）复制到 ~/.codex/skills。然后新建 ~/.haryai/key 这个文件，里面只写上面配置里的 key，不带引号，存成纯文本（UTF-8）。插件会从这里读取 key。
 4. 最后告诉我：完全退出 Codex 再重新打开，发一条简短的消息，看有没有回复。
-5. 再告诉我怎么改回去：用备份文件恢复，运行 {codexRemove}（或者从 ~/.codex/skills 删除 haryai-media 和 haryai-models），然后重新打开 Codex。如果这台电脑上没有别的 Agent 在用 HaryAI，再删除 ~/.haryai/key。
+5. 再告诉我怎么改回去：用备份文件恢复，运行 codex plugin remove haryai@haryai（或者从 ~/.codex/skills 删除 haryai-media 和 haryai-models），然后重新打开 Codex。如果这台电脑上没有别的 Agent 在用 HaryAI，再删除 ~/.haryai/key。
 ````
 
 Claude Code：
 
 ````text
 请帮我把这台电脑上的 Claude Code 配置成使用 HaryAI。
-完整的配置说明在 https://haryai.com/zh/help/setup，有拿不准的地方先读这一页。
+完整的配置说明在 https://haryai.com/zh/docs/claude-code，有拿不准的地方先读这一页。
 
 1. 先备份 ~/.claude/settings.json（复制成 ~/.claude/settings.json.bak）。如果这个文件不存在，就新建一个，内容只写 {}。
 2. 把下面这些条目加进文件里的 "env"。已经有同名条目的，只改它的值；其他设置都不要动，保持文件是合法的 JSON。

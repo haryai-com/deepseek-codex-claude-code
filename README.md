@@ -98,7 +98,7 @@ Codex:
 
 ````text
 Set up Codex on this computer to use HaryAI.
-The full guide is at https://haryai.com/en/help/setup. Read it first if anything is unclear.
+The full guide is at https://haryai.com/en/docs/codex. Read it first if anything is unclear.
 
 1. Back up ~/.codex/config.toml (copy it to ~/.codex/config.toml.bak). If it doesn't exist, create it.
 2. Add these settings. If a setting with the same name is already there, change its value. Leave everything else as it is.
@@ -124,16 +124,16 @@ extract_model = "deepseek-flash"
 consolidation_model = "deepseek-flash"
 ```
 
-3. Install the HaryAI plugin, which makes images and videos (Codex's own image tool doesn't work on HaryAI): run {codexMarketplace}, then {codexAdd}. If either fails (for example the codex command isn't found, or git is missing), download {zip}, unzip it, and copy the two folders in its skills folder (haryai-media and haryai-models) into ~/.codex/skills. Then create the file ~/.haryai/key containing only the key from the settings above, without quotes, as plain text (UTF-8). The plugin reads the key from there.
+3. Install the HaryAI plugin, which makes images and videos (Codex's own image tool doesn't work on HaryAI): run codex plugin marketplace add haryai-com/plugins, then codex plugin add haryai@haryai. If either fails (for example the codex command isn't found, or git is missing), download https://github.com/haryai-com/plugins/archive/refs/heads/main.zip, unzip it, and copy the two folders in its skills folder (haryai-media and haryai-models) into ~/.codex/skills. Then create the file ~/.haryai/key containing only the key from the settings above, without quotes, as plain text (UTF-8). The plugin reads the key from there.
 4. Then tell me to quit Codex completely, reopen it, and send a short message to check that it answers.
-5. Also tell me how to undo this: put the backup back, run {codexRemove} (or delete haryai-media and haryai-models from ~/.codex/skills) and reopen Codex. If no other agent here uses HaryAI, also delete ~/.haryai/key.
+5. Also tell me how to undo this: put the backup back, run codex plugin remove haryai@haryai (or delete haryai-media and haryai-models from ~/.codex/skills) and reopen Codex. If no other agent here uses HaryAI, also delete ~/.haryai/key.
 ````
 
 Claude Code:
 
 ````text
 Set up Claude Code on this computer to use HaryAI.
-The full guide is at https://haryai.com/en/help/setup. Read it first if anything is unclear.
+The full guide is at https://haryai.com/en/docs/claude-code. Read it first if anything is unclear.
 
 1. Back up ~/.claude/settings.json (copy it to ~/.claude/settings.json.bak). If it doesn't exist, create it containing {}.
 2. Add the entries below to the "env" object in that file. If an entry with the same name is already there, change its value. Keep every other setting, and keep the file valid JSON.
