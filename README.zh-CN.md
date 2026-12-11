@@ -38,6 +38,10 @@ model_catalog_url = "https://api.haryai.com/v1/models"
 
 [features]
 image_generation = false
+
+[memories]
+extract_model = "deepseek-flash"
+consolidation_model = "deepseek-flash"
 ```
 
 想用 DeepSeek V4 Pro，就把 model 改成 `deepseek-v4-pro`。Codex 走的是 Responses API（`wire_api = "responses"`），接口地址是 `https://api.haryai.com/v1`。原来用 ChatGPT 账号登录 Codex 的，这样会改用 HaryAI 的 key 登录，之前的 ChatGPT 会话都还在。完全退出 Codex 再重新打开，发一条简短的消息，有回复就说明配好了。
@@ -114,6 +118,10 @@ model_catalog_url = "https://api.haryai.com/v1/models"
 
 [features]
 image_generation = false
+
+[memories]
+extract_model = "deepseek-flash"
+consolidation_model = "deepseek-flash"
 ```
 
 3. 最后告诉我：完全退出 Codex 再重新打开，发一条简短的消息，看有没有回复。

@@ -38,6 +38,10 @@ model_catalog_url = "https://api.haryai.com/v1/models"
 
 [features]
 image_generation = false
+
+[memories]
+extract_model = "deepseek-flash"
+consolidation_model = "deepseek-flash"
 ```
 
 To use DeepSeek V4 Pro, set `model = "deepseek-v4-pro"`. Codex uses the Responses API (`wire_api = "responses"`) at `https://api.haryai.com/v1`. If you signed in to Codex with ChatGPT, this switches it to your HaryAI key; your earlier ChatGPT sessions are kept. Quit Codex completely, reopen it and send a short message. A reply means you're set.
@@ -114,6 +118,10 @@ model_catalog_url = "https://api.haryai.com/v1/models"
 
 [features]
 image_generation = false
+
+[memories]
+extract_model = "deepseek-flash"
+consolidation_model = "deepseek-flash"
 ```
 
 3. Then tell me to quit Codex completely, reopen it, and send a short message to check that it answers.
