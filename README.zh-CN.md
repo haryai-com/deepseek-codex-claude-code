@@ -2,20 +2,20 @@
 
 [English](README.md)
 
-在 [HaryAI](https://haryai.com/zh/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code) 用 DeepSeek V4.1 Flash 和 DeepSeek V4 Pro，价格是 DeepSeek 官方价 45 折。可以用在 Codex、Claude Code、Claude Desktop，以及任何能填 API key 和接口地址的工具里。不用注册 DeepSeek 账号。
+在 [HaryAI](https://haryai.com/zh/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code) 用 DeepSeek V4.1 Flash 和 DeepSeek V4 Pro。可以用在 Codex、Claude Code、Claude Desktop，以及任何能填 API key 和接口地址的工具里。不用注册 DeepSeek 账号。
 
 这个仓库放的是每个工具可以直接粘贴的配置、和 DeepSeek 官方价的对比，还有常见问题的回答。完整接口文档见 [docs/api.md](https://haryai.com/docs/api.md)。
 
 ## 模型
 
-|   | DeepSeek V4.1 Flash | DeepSeek V4 Pro |
-|---|---|---|
-| 模型名 | `deepseek-flash` | `deepseek-v4-pro` |
-| 实际回答的模型 | `DeepSeek-V4.1-Flash-1017` | `DeepSeek-V4-Pro-0813` |
-| 上下文 | 1M | 1M |
-| 最长输出 | 384K | 384K |
-| 图片输入 | 支持 | 不支持 |
-| 接口格式 | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages |
+|   | DeepSeek V4.1 Flash 1017 | DeepSeek V4 Pro | DeepSeek V4.1 Flash 1214 |
+|---|---|---|---|
+| 模型名 | `deepseek-flash` | `deepseek-v4-pro` | `deepseek-v4.1-flash-1214` |
+| 实际回答的模型 | `DeepSeek-V4.1-Flash-1017` | `DeepSeek-V4-Pro-0813` | `DeepSeek-V4.1-Flash-1214` |
+| 上下文 | 1M | 1M | 1M |
+| 最长输出 | 384K | 384K | 384K |
+| 图片输入 | 支持 | 不支持 | 支持 |
+| 接口格式 | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages |
 
 `deepseek-v4-flash` 已经下线，这个模型名还能用，由 DeepSeek V4.1 Flash 回答。
 
@@ -161,7 +161,7 @@ Claude Code：
 
 ## Claude Desktop
 
-Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash（`deepseek-flash`），模型菜单里按各自的名字列出 `deepseek-flash`、`deepseek-v4-pro`、`MiniMax-M4`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
+Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash（`deepseek-flash`），模型菜单里按各自的名字列出 `deepseek-flash`、`deepseek-v4-pro`、`deepseek-v4.1-flash-1214`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
 
 详见 [在 Claude Desktop 里用 DeepSeek](https://haryai.com/zh/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -172,7 +172,7 @@ CC Switch 是一个免费应用，用来切换 Codex、Claude Code 和 Claude De
 1. 在 HaryAI 的我的账户里点 key 旁边的「显示」，再点「导入到 Codex」「导入到 Claude Code」或「导入到 Claude Desktop」。
 2. CC Switch 会打开，确认后把这个工具切到 HaryAI，再重启它。
 
-Codex 默认用 DeepSeek V4.1 Flash。想用 DeepSeek V4 Pro，就在 CC Switch 里打开 Codex，点 HaryAI 卡片上的铅笔按钮，在「默认模型」里填 `deepseek-v4-pro`，点「保存」，再重新打开 Codex。Codex 自己的模型菜单显示「自定义」，不用管它：在那里选的模型会发到 OpenAI，请求会失败。
+Codex 默认用 DeepSeek V4.1 Flash 1017。想用 DeepSeek V4 Pro，就在 CC Switch 里打开 Codex，点 HaryAI 卡片上的铅笔按钮，在「默认模型」里填 `deepseek-v4-pro`，点「保存」，再重新打开 Codex。Codex 自己的模型菜单显示「自定义」，不用管它：在那里选的模型会发到 OpenAI，请求会失败。
 
 它只写入需要的设置。想改回去，在 CC Switch 里把工具切回原来的服务就行。详见 [配置指南](https://haryai.com/zh/help/setup?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -200,16 +200,21 @@ curl https://api.haryai.com/v1/chat/completions \
 
 ### 按量付费
 
-单位是美元，每百万 token。在 HaryAI，输入和输出是 DeepSeek 官方价 45 折。
+下表是每百万 token 的美元价格。北京时间周一至周五 9:00 到 12:00、14:00 到 18:00 为高峰时段，其他时间两个 Flash 版本都按半价计费。V4 Pro 全天同价。
 
 | 模型 |   | 输入（缓存命中） | 输入（缓存未命中） | 输出 |
 |---|---|---|---|---|
-| DeepSeek V4.1 Flash | DeepSeek 高峰时段 | $0.006 | $0.3 | $1.2 |
+| DeepSeek V4.1 Flash 1017 | DeepSeek 高峰时段 | $0.006 | $0.3 | $1.2 |
 |  | DeepSeek 低峰时段 | $0.003 | $0.15 | $0.6 |
-|  | HaryAI | $0.003 | $0.135 | $0.54 |
+|  | 标准线路，高峰时段 | $0.003 | $0.135 | $0.54 |
+|  | 标准线路，其余时段 | $0.0015 | $0.0675 | $0.27 |
 | DeepSeek V4 Pro | DeepSeek 高峰时段 | $0.044 | $1.32 | $3.96 |
 |  | DeepSeek 低峰时段 | $0.022 | $0.66 | $1.98 |
 |  | HaryAI | $0.022 | $0.594 | $1.782 |
+| DeepSeek V4.1 Flash 1214 | DeepSeek 高峰时段 | $0.006 | $0.3 | $1.2 |
+|  | DeepSeek 低峰时段 | $0.003 | $0.15 | $0.6 |
+|  | 标准线路，高峰时段 | $0.0036 | $0.18 | $0.72 |
+|  | 标准线路，其余时段 | $0.0018 | $0.09 | $0.36 |
 
 可以充 $10 / $25 / $50 / $100 / $250，余额自购买起 6 个月内有效。新账号验证邮箱后送 $0.35 余额，可以先试用。价格以美元计，结账时 Stripe 会显示你所在地货币的金额。
 
@@ -247,7 +252,7 @@ Claude Code 里都在，只有上面那些条目会变。Codex 切换之后，�
 
 ### DeepSeek V4 Pro 和 V4.1 Flash 选哪个？
 
-大多数情况用 `deepseek-flash`：更便宜，也能读图。推理更难的任务用 `deepseek-v4-pro`，它只支持文字。两个模型上下文都是 100 万 token，最长输出都是 38.4 万 token。切换只改一项设置，就是模型名。
+大多数情况用 `deepseek-flash`：更便宜，也能读图。推理更难的任务用 `deepseek-v4-pro`，它只支持文字。这些模型的上下文都是 100 万 token，最长输出都是 38.4 万 token。切换只改一项设置，就是模型名。
 
 ### 在 Codex 或 Claude Code 里，DeepSeek 能看截图吗？
 
@@ -259,7 +264,7 @@ DeepSeek V4.1 Flash 支持图片输入，DeepSeek V4 Pro 不支持。
 
 ### DeepSeek V4 每百万 token 多少钱？
 
-在 HaryAI：DeepSeek V4.1 Flash 输入 $0.135，输出 $0.54，输入缓存命中 $0.003；DeepSeek V4 Pro 输入 $0.594，输出 $1.782，输入缓存命中 $0.022。DeepSeek 官方价是 V4.1 Flash 输入 $0.3、输出 $1.2，V4 Pro 输入 $1.32、输出 $3.96。也就是官方价 45 折。
+HaryAI 高峰价：DeepSeek V4.1 Flash 1017 输入 $0.135，输出 $0.54，输入缓存命中 $0.003；DeepSeek V4 Pro 输入 $0.594，输出 $1.782，输入缓存命中 $0.022；DeepSeek V4.1 Flash 1214 输入 $0.18，输出 $0.72，输入缓存命中 $0.0036。DeepSeek 官方价是 V4.1 Flash 输入 $0.3、输出 $1.2，V4 Pro 输入 $1.32、输出 $3.96。也就是官方价 45 折。
 
 ### 大额充值有更多折扣吗？
 
@@ -311,6 +316,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-11。
+价格截至 2026-12-15。
 
-<!-- 2026-12-11 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-15 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
