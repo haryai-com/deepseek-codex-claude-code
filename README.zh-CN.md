@@ -316,6 +316,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-15。
+价格截至 2026-12-17。
 
-<!-- 2026-12-15 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-17 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
