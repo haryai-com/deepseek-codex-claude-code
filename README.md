@@ -216,7 +216,7 @@ US dollars per 1M tokens. Both Flash versions cost half as much outside weekday 
 |  | Standard, peak hours | $0.0036 | $0.18 | $0.72 |
 |  | Standard, off-peak hours | $0.0018 | $0.09 | $0.36 |
 
-Top up $10 / $25 / $50 / $100 / $250. A balance can be used for 6 months after purchase. A verified new account gets $0.35 of balance to try it. Prices are in US dollars; Stripe shows the amount in your own currency at checkout.
+Top up $10 / $25 / $50 / $100 / $250. A balance can be used for 6 months after purchase. Prices are in US dollars; Stripe shows the amount in your own currency at checkout.
 
 Full tables: [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
@@ -316,6 +316,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-12-17.
+Prices as of 2026-12-18.
 
-<!-- Generated on 2026-12-17 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-18 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->

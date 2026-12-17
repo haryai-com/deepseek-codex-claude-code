@@ -216,7 +216,7 @@ curl https://api.haryai.com/v1/chat/completions \
 |  | 标准线路，高峰时段 | $0.0036 | $0.18 | $0.72 |
 |  | 标准线路，其余时段 | $0.0018 | $0.09 | $0.36 |
 
-可以充 $10 / $25 / $50 / $100 / $250，余额自购买起 6 个月内有效。新账号验证邮箱后送 $0.35 余额，可以先试用。价格以美元计，结账时 Stripe 会显示你所在地货币的金额。
+可以充 $10 / $25 / $50 / $100 / $250，余额自购买起 6 个月内有效。价格以美元计，结账时 Stripe 会显示你所在地货币的金额。
 
 完整价格表见 [DeepSeek API 价格](https://haryai.com/zh/deepseek-api-pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -316,6 +316,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-17。
+价格截至 2026-12-18。
 
-<!-- 2026-12-17 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-18 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
