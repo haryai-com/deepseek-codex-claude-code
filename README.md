@@ -44,7 +44,7 @@ extract_model = "deepseek-flash"
 consolidation_model = "deepseek-flash"
 ```
 
-To use DeepSeek V4 Pro, set `model = "deepseek-v4-pro"`. Codex uses the Responses API (`wire_api = "responses"`) at `https://api.haryai.com/v1`. If you signed in to Codex with ChatGPT, this switches it to your HaryAI key; your earlier ChatGPT sessions are kept. Quit Codex completely, reopen it and send a short message. A reply means you're set.
+To use another model, set `model` to its id; every id is on the [pricing page](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code). Codex uses the Responses API (`wire_api = "responses"`) at `https://api.haryai.com/v1`. If you signed in to Codex with ChatGPT, this switches it to your HaryAI key; your earlier ChatGPT sessions are kept. Quit Codex completely, reopen it and send a short message. A reply means you're set.
 
 Guide: [DeepSeek in Codex](https://haryai.com/en/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
@@ -84,7 +84,7 @@ What each entry does:
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` | Shortens the conversation only when it nears 768K tokens, not at 200K. |
 | `CLAUDE_CODE_DISABLE_ARTIFACT` | `1` | Turns off the Artifact tool, which DeepSeek doesn't accept. |
 
-To use DeepSeek V4 Pro, change `deepseek-v4.1-flash-1214` to `deepseek-v4-pro` in the two main model entries (`ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`) and keep the `[1m]`. V4 Pro reads text only, so screenshots are skipped.
+To use another model, put its id (on the [pricing page](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)) in place of `deepseek-v4.1-flash-1214` in `ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`, and keep the `[1m]`.
 
 To undo it, put your backup of `~/.claude/settings.json` back, or delete these entries from its `env` block, then start a new session.
 
@@ -224,7 +224,7 @@ Full tables: [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?u
 
 ### How do I use DeepSeek V4 in Claude Code?
 
-Set `ANTHROPIC_BASE_URL` to `https://api.haryai.com` and `ANTHROPIC_AUTH_TOKEN` to your HaryAI key in the `env` block of `~/.claude/settings.json`, set `ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` to `deepseek-v4.1-flash-1214[1m]` (or `deepseek-v4-pro[1m]` for V4 Pro), and `ANTHROPIC_DEFAULT_OPUS_MODEL` to `MiniMax-M4[1m]`. The full block is under [Claude Code](#claude-code). Start a new session.
+Set `ANTHROPIC_BASE_URL` to `https://api.haryai.com` and `ANTHROPIC_AUTH_TOKEN` to your HaryAI key in the `env` block of `~/.claude/settings.json`, set `ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` to `deepseek-v4.1-flash-1214[1m]` (or another model's id from the [pricing page](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)), and `ANTHROPIC_DEFAULT_OPUS_MODEL` to `MiniMax-M4[1m]`. The full block is under [Claude Code](#claude-code). Start a new session.
 
 ### How do I use DeepSeek in Codex?
 

@@ -44,7 +44,7 @@ extract_model = "deepseek-flash"
 consolidation_model = "deepseek-flash"
 ```
 
-想用 DeepSeek V4 Pro，就把 model 改成 `deepseek-v4-pro`。Codex 走的是 Responses API（`wire_api = "responses"`），接口地址是 `https://api.haryai.com/v1`。原来用 ChatGPT 账号登录 Codex 的，这样会改用 HaryAI 的 key 登录，之前的 ChatGPT 会话都还在。完全退出 Codex 再重新打开，发一条简短的消息，有回复就说明配好了。
+想换别的模型，就把 model 改成那个模型的 ID，每个模型的 ID 都在[价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)上。Codex 走的是 Responses API（`wire_api = "responses"`），接口地址是 `https://api.haryai.com/v1`。原来用 ChatGPT 账号登录 Codex 的，这样会改用 HaryAI 的 key 登录，之前的 ChatGPT 会话都还在。完全退出 Codex 再重新打开，发一条简短的消息，有回复就说明配好了。
 
 详见 [在 Codex 里用 DeepSeek](https://haryai.com/zh/deepseek-codex?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -84,7 +84,7 @@ consolidation_model = "deepseek-flash"
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` | 对话接近 768K token 时才压缩，而不是 200K 就压缩。 |
 | `CLAUDE_CODE_DISABLE_ARTIFACT` | `1` | 关掉 Artifact 工具，DeepSeek 不接受它。 |
 
-想用 DeepSeek V4 Pro，把 `ANTHROPIC_MODEL`、`ANTHROPIC_DEFAULT_SONNET_MODEL` 这两条主模型设置里的 `deepseek-v4.1-flash-1214` 改成 `deepseek-v4-pro`，`[1m]` 保留。V4 Pro 只收文字，截图会被跳过。
+想换别的模型，把 `ANTHROPIC_MODEL`、`ANTHROPIC_DEFAULT_SONNET_MODEL` 这两条主模型设置里的 `deepseek-v4.1-flash-1214` 改成那个模型的 ID（[价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)上有），`[1m]` 保留。
 
 想改回去，用备份把 `~/.claude/settings.json` 还原，或者从 env 里删掉这些条目，再开一个新会话。
 
@@ -224,7 +224,7 @@ curl https://api.haryai.com/v1/chat/completions \
 
 ### Claude Code 怎么接 DeepSeek V4？
 
-在 `~/.claude/settings.json` 的 `env` 里把 `ANTHROPIC_BASE_URL` 设成 `https://api.haryai.com`，`ANTHROPIC_AUTH_TOKEN` 设成你的 HaryAI key，把 `ANTHROPIC_MODEL` 和 `ANTHROPIC_DEFAULT_SONNET_MODEL` 填成 `deepseek-v4.1-flash-1214[1m]`（用 V4 Pro 就填 `deepseek-v4-pro[1m]`），`ANTHROPIC_DEFAULT_OPUS_MODEL` 填成 `MiniMax-M4[1m]`。完整配置见上面的 [Claude Code](#claude-code) 一节。改完开一个新会话。
+在 `~/.claude/settings.json` 的 `env` 里把 `ANTHROPIC_BASE_URL` 设成 `https://api.haryai.com`，`ANTHROPIC_AUTH_TOKEN` 设成你的 HaryAI key，把 `ANTHROPIC_MODEL` 和 `ANTHROPIC_DEFAULT_SONNET_MODEL` 填成 `deepseek-v4.1-flash-1214[1m]`（想用别的模型，就填[价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)上那个模型的 ID），`ANTHROPIC_DEFAULT_OPUS_MODEL` 填成 `MiniMax-M4[1m]`。完整配置见上面的 [Claude Code](#claude-code) 一节。改完开一个新会话。
 
 ### Codex 怎么配置 DeepSeek？
 
