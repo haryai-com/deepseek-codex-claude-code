@@ -57,9 +57,9 @@ Add this env block to `~/.claude/settings.json` (if the file already has an `env
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.haryai.com",
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
-    "ANTHROPIC_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
+    "ANTHROPIC_MODEL": "deepseek-v4.1-flash-1214[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash-1214[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
@@ -75,16 +75,16 @@ What each entry does:
 |---|---|---|
 | `ANTHROPIC_BASE_URL` | `https://api.haryai.com` | Sends Claude Code's requests to HaryAI instead of Anthropic. |
 | `ANTHROPIC_AUTH_TOKEN` | `<your HaryAI key>` | Signs in with your HaryAI key, so no Claude account is used. |
-| `ANTHROPIC_MODEL` | `deepseek-flash[1m]` | The main model: DeepSeek V4.1 Flash with its full 1M-token context. |
-| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `deepseek-flash[1m]` | Whenever Claude Code would pick Opus, it gets the same model. |
-| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-flash[1m]` | The same for Sonnet. |
+| `ANTHROPIC_MODEL` | `deepseek-v4.1-flash-1214[1m]` | The main model: DeepSeek V4.1 Flash 1214 with its full 1M-token context. |
+| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `MiniMax-M4[1m]` | When you pick Opus, MiniMax M4 answers. |
+| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-v4.1-flash-1214[1m]` | Sonnet runs the main model. |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | Small background jobs, such as naming a session. |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | Subagents run on DeepSeek as well. |
 | `CLAUDE_CODE_EFFORT_LEVEL` | `max` | Thinks as hard as it can on every task. |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` | Shortens the conversation only when it nears 768K tokens, not at 200K. |
 | `CLAUDE_CODE_DISABLE_ARTIFACT` | `1` | Turns off the Artifact tool, which DeepSeek doesn't accept. |
 
-To use DeepSeek V4 Pro, change `deepseek-flash` to `deepseek-v4-pro` in the three main model entries and keep the `[1m]`. V4 Pro reads text only, so screenshots are skipped.
+To use DeepSeek V4 Pro, change `deepseek-v4.1-flash-1214` to `deepseek-v4-pro` in the two main model entries (`ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`) and keep the `[1m]`. V4 Pro reads text only, so screenshots are skipped.
 
 To undo it, put your backup of `~/.claude/settings.json` back, or delete these entries from its `env` block, then start a new session.
 
@@ -143,9 +143,9 @@ The full guide is at https://haryai.com/en/docs/claude-code. Read it first if an
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.haryai.com",
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
-    "ANTHROPIC_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
+    "ANTHROPIC_MODEL": "deepseek-v4.1-flash-1214[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash-1214[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
@@ -161,7 +161,7 @@ The full guide is at https://haryai.com/en/docs/claude-code. Read it first if an
 
 ## Claude Desktop
 
-Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek. Cowork and Code start on DeepSeek V4.1 Flash (`deepseek-flash`); the model menu lists `deepseek-flash`, `deepseek-v4-pro` and `deepseek-v4.1-flash-1214` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
+Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek and MiniMax. Cowork and Code start on DeepSeek V4.1 Flash 1214 (`deepseek-v4.1-flash-1214`); the model menu lists `deepseek-v4.1-flash-1214`, `deepseek-flash` and `MiniMax-M4` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
 
 Guide: [DeepSeek in Claude Desktop](https://haryai.com/en/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
@@ -224,7 +224,7 @@ Full tables: [DeepSeek API pricing](https://haryai.com/en/deepseek-api-pricing?u
 
 ### How do I use DeepSeek V4 in Claude Code?
 
-Set `ANTHROPIC_BASE_URL` to `https://api.haryai.com` and `ANTHROPIC_AUTH_TOKEN` to your HaryAI key in the `env` block of `~/.claude/settings.json`, and set the model entries to `deepseek-flash[1m]` (or `deepseek-v4-pro[1m]` for V4 Pro). The full block is under [Claude Code](#claude-code). Start a new session.
+Set `ANTHROPIC_BASE_URL` to `https://api.haryai.com` and `ANTHROPIC_AUTH_TOKEN` to your HaryAI key in the `env` block of `~/.claude/settings.json`, set `ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` to `deepseek-v4.1-flash-1214[1m]` (or `deepseek-v4-pro[1m]` for V4 Pro), and `ANTHROPIC_DEFAULT_OPUS_MODEL` to `MiniMax-M4[1m]`. The full block is under [Claude Code](#claude-code). Start a new session.
 
 ### How do I use DeepSeek in Codex?
 
@@ -240,7 +240,7 @@ No. Claude Code and Codex sign in with your HaryAI key, and HaryAI gives you Dee
 
 ### Why does Claude Code still list Opus, Sonnet and Haiku?
 
-Those are Claude Code's own labels. With these settings every one of them runs on DeepSeek.
+Those are Claude Code's own labels. With these settings, Sonnet and Haiku run on DeepSeek and Opus on MiniMax M4.
 
 ### Do my projects and sessions stay?
 
@@ -248,7 +248,7 @@ In Claude Code, yes: only the entries above change. In Codex, your earlier sessi
 
 ### Can I use DeepSeek in Claude Desktop without CC Switch?
 
-No. Claude Desktop only accepts Claude's model names, so a DeepSeek model needs the mapping CC Switch creates. Claude Desktop starts on DeepSeek V4.1 Flash (`deepseek-flash`).
+No. Claude Desktop only accepts Claude's model names, so a DeepSeek or MiniMax model needs the mapping CC Switch creates. Claude Desktop starts on DeepSeek V4.1 Flash 1214 (`deepseek-v4.1-flash-1214`).
 
 ### DeepSeek V4 Pro or V4.1 Flash?
 
@@ -316,6 +316,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-12-18.
+Prices as of 2026-12-20.
 
-<!-- Generated on 2026-12-18 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-20 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->

@@ -57,9 +57,9 @@ consolidation_model = "deepseek-flash"
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.haryai.com",
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
-    "ANTHROPIC_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
+    "ANTHROPIC_MODEL": "deepseek-v4.1-flash-1214[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash-1214[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
@@ -75,16 +75,16 @@ consolidation_model = "deepseek-flash"
 |---|---|---|
 | `ANTHROPIC_BASE_URL` | `https://api.haryai.com` | Claude Code 的请求发到 HaryAI，不再发给 Anthropic。 |
 | `ANTHROPIC_AUTH_TOKEN` | `<your HaryAI key>` | 用你的 HaryAI key 登录，不用 Claude 账号。 |
-| `ANTHROPIC_MODEL` | `deepseek-flash[1m]` | 主模型：DeepSeek V4.1 Flash，用满 100 万 token 上下文。 |
-| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `deepseek-flash[1m]` | Claude Code 本来要用 Opus 的地方，也换成同一个模型。 |
-| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-flash[1m]` | Sonnet 也一样。 |
+| `ANTHROPIC_MODEL` | `deepseek-v4.1-flash-1214[1m]` | 主模型：DeepSeek V4.1 Flash 1214，用满 100 万 token 上下文。 |
+| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `MiniMax-M4[1m]` | 选 Opus 时，由 MiniMax M4 回答。 |
+| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-v4.1-flash-1214[1m]` | 选 Sonnet 时，用主模型。 |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | 后台的小任务，比如给会话起名字。 |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | 子代理也跑在 DeepSeek 上。 |
 | `CLAUDE_CODE_EFFORT_LEVEL` | `max` | 每个任务都用最深的思考强度。 |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `786432` | 对话接近 768K token 时才压缩，而不是 200K 就压缩。 |
 | `CLAUDE_CODE_DISABLE_ARTIFACT` | `1` | 关掉 Artifact 工具，DeepSeek 不接受它。 |
 
-想用 DeepSeek V4 Pro，把三条主模型设置里的 `deepseek-flash` 改成 `deepseek-v4-pro`，`[1m]` 保留。V4 Pro 只收文字，截图会被跳过。
+想用 DeepSeek V4 Pro，把 `ANTHROPIC_MODEL`、`ANTHROPIC_DEFAULT_SONNET_MODEL` 这两条主模型设置里的 `deepseek-v4.1-flash-1214` 改成 `deepseek-v4-pro`，`[1m]` 保留。V4 Pro 只收文字，截图会被跳过。
 
 想改回去，用备份把 `~/.claude/settings.json` 还原，或者从 env 里删掉这些条目，再开一个新会话。
 
@@ -143,9 +143,9 @@ Claude Code：
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.haryai.com",
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
-    "ANTHROPIC_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
+    "ANTHROPIC_MODEL": "deepseek-v4.1-flash-1214[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4.1-flash-1214[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
@@ -161,7 +161,7 @@ Claude Code：
 
 ## Claude Desktop
 
-Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash（`deepseek-flash`），模型菜单里按各自的名字列出 `deepseek-flash`、`deepseek-v4-pro`、`deepseek-v4.1-flash-1214`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
+Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek 和 MiniMax。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash 1214（`deepseek-v4.1-flash-1214`），模型菜单里按各自的名字列出 `deepseek-v4.1-flash-1214`、`deepseek-flash`、`MiniMax-M4`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
 
 详见 [在 Claude Desktop 里用 DeepSeek](https://haryai.com/zh/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -224,7 +224,7 @@ curl https://api.haryai.com/v1/chat/completions \
 
 ### Claude Code 怎么接 DeepSeek V4？
 
-在 `~/.claude/settings.json` 的 `env` 里把 `ANTHROPIC_BASE_URL` 设成 `https://api.haryai.com`，`ANTHROPIC_AUTH_TOKEN` 设成你的 HaryAI key，模型设置填 `deepseek-flash[1m]`（用 V4 Pro 就填 `deepseek-v4-pro[1m]`）。完整配置见上面的 [Claude Code](#claude-code) 一节。改完开一个新会话。
+在 `~/.claude/settings.json` 的 `env` 里把 `ANTHROPIC_BASE_URL` 设成 `https://api.haryai.com`，`ANTHROPIC_AUTH_TOKEN` 设成你的 HaryAI key，把 `ANTHROPIC_MODEL` 和 `ANTHROPIC_DEFAULT_SONNET_MODEL` 填成 `deepseek-v4.1-flash-1214[1m]`（用 V4 Pro 就填 `deepseek-v4-pro[1m]`），`ANTHROPIC_DEFAULT_OPUS_MODEL` 填成 `MiniMax-M4[1m]`。完整配置见上面的 [Claude Code](#claude-code) 一节。改完开一个新会话。
 
 ### Codex 怎么配置 DeepSeek？
 
@@ -240,7 +240,7 @@ curl https://api.haryai.com/v1/chat/completions \
 
 ### 为什么 Claude Code 里还显示 Opus、Sonnet、Haiku？
 
-那是 Claude Code 自带的名字。按这些设置，选哪一个都是 DeepSeek 在回答。
+那是 Claude Code 自带的名字。按这些设置，Sonnet 和 Haiku 由 DeepSeek 回答，Opus 由 MiniMax M4 回答。
 
 ### 原来的项目和会话还在吗？
 
@@ -248,7 +248,7 @@ Claude Code 里都在，只有上面那些条目会变。Codex 切换之后，�
 
 ### Claude Desktop 不用 CC Switch 能配吗？
 
-不能。Claude Desktop 只认 Claude 的模型名，要用 DeepSeek，得靠 CC Switch 建的对应关系。Claude Desktop 默认用 DeepSeek V4.1 Flash（`deepseek-flash`）。
+不能。Claude Desktop 只认 Claude 的模型名，要用 DeepSeek 或 MiniMax 的模型，得靠 CC Switch 建的对应关系。Claude Desktop 默认用 DeepSeek V4.1 Flash 1214（`deepseek-v4.1-flash-1214`）。
 
 ### DeepSeek V4 Pro 和 V4.1 Flash 选哪个？
 
@@ -316,6 +316,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-18。
+价格截至 2026-12-20。
 
-<!-- 2026-12-18 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-20 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
