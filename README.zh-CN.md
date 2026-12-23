@@ -59,6 +59,7 @@ consolidation_model = "deepseek-flash"
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
     "ANTHROPIC_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
@@ -77,6 +78,7 @@ consolidation_model = "deepseek-flash"
 | `ANTHROPIC_AUTH_TOKEN` | `<your HaryAI key>` | 用你的 HaryAI key 登录，不用 Claude 账号。 |
 | `ANTHROPIC_MODEL` | `deepseek-flash[1m]` | 主模型：DeepSeek V4.1 Flash，用满 100 万 token 上下文。 |
 | `ANTHROPIC_DEFAULT_OPUS_MODEL` | `MiniMax-M4[1m]` | 选 Opus 时，由 MiniMax M4 回答。 |
+| `ANTHROPIC_DEFAULT_FABLE_MODEL` | `deepseek-flash[1m]` | 选 Fable 时，也用主模型。 |
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-flash[1m]` | 选 Sonnet 时，用主模型。 |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | 后台的小任务，比如给会话起名字。 |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | 子代理也跑在 DeepSeek 上。 |
@@ -145,6 +147,7 @@ Claude Code：
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
     "ANTHROPIC_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
@@ -161,7 +164,7 @@ Claude Code：
 
 ## Claude Desktop
 
-Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek 和 MiniMax。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash（`deepseek-flash`），模型菜单里按各自的名字列出 `deepseek-flash`、`MiniMax-M4`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
+Claude Desktop 只认 Claude 的模型名，所以要靠 CC Switch 建一个对应关系，把请求转给 DeepSeek、MiniMax 和 Kimi。配好后 Cowork 和 Code 默认用 DeepSeek V4.1 Flash（`deepseek-flash`），模型菜单里按各自的名字列出 `deepseek-flash`、`MiniMax-M4`、`kimi-k3.1-pro`，每个对话都可以选。请求经过你电脑上的 CC Switch 转发，用 Claude Desktop 的时候 CC Switch 要一直开着。这样配不会影响 Claude Code。
 
 详见 [在 Claude Desktop 里用 DeepSeek](https://haryai.com/zh/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code)。
 
@@ -272,7 +275,7 @@ HaryAI 高峰价：DeepSeek V4.1 Flash 输入 $0.135，输出 $0.54，输入缓�
 
 ### 余额用完会怎样？
 
-请求会被拒绝，返回 403 `insufficient_user_quota`，充值后恢复。余额快用完时 HaryAI 会发邮件提醒。
+请求会被拒绝，返回 402 `insufficient_user_quota`，充值后恢复。余额快用完时 HaryAI 会发邮件提醒。
 
 ### 有频率限制吗？
 
@@ -289,11 +292,11 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 | 401 | (empty) | Missing or invalid key (`Invalid token`) | Check the key on the account page |
 | 400 | `model_not_found` | The model name is not available to your account | Use a model name from the table above |
 | 503 | `model_not_found` | The model is available to you but can't be served right now | Retry later |
-| 403 | `insufficient_user_quota` | Balance too low for this request | Top up |
+| 402 | `insufficient_user_quota` | Balance too low for this request | Top up |
 | 429 | varies | The model provider is busy | Wait a few seconds and retry |
 | 5xx | varies | The model provider failed | Retry |
 
-401 是 key 缺失或无效，到我的账户里重新复制；`model_not_found` 返回 400 是模型名不对，返回 503 是暂时用不了，稍后重试；403 `insufficient_user_quota` 是余额不够，充值；429 是模型服务商繁忙，过几秒重试。错误信息结尾有 `(request id: …)`，问失败的请求时把这个 id 发到 support@haryai.com。
+401 是 key 缺失或无效，到我的账户里重新复制；`model_not_found` 返回 400 是模型名不对，返回 503 是暂时用不了，稍后重试；402 `insufficient_user_quota` 是余额不够，充值；429 是模型服务商繁忙，过几秒重试。错误信息结尾有 `(request id: …)`，问失败的请求时把这个 id 发到 support@haryai.com。
 
 ## 相关
 
@@ -312,6 +315,6 @@ HaryAI 不限制每分钟请求数。预计流量很大时，请先发邮件到 
 
 MIT，见 [LICENSE](LICENSE)。
 
-价格截至 2026-12-23。
+价格截至 2026-12-24。
 
-<!-- 2026-12-23 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->
+<!-- 2026-12-24 由 HaryAI 的价格目录、配置页源码和 https://haryai.com/docs/api.md 生成，请勿手改。 -->

@@ -59,6 +59,7 @@ Add this env block to `~/.claude/settings.json` (if the file already has an `env
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
     "ANTHROPIC_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
@@ -77,6 +78,7 @@ What each entry does:
 | `ANTHROPIC_AUTH_TOKEN` | `<your HaryAI key>` | Signs in with your HaryAI key, so no Claude account is used. |
 | `ANTHROPIC_MODEL` | `deepseek-flash[1m]` | The main model: DeepSeek V4.1 Flash with its full 1M-token context. |
 | `ANTHROPIC_DEFAULT_OPUS_MODEL` | `MiniMax-M4[1m]` | When you pick Opus, MiniMax M4 answers. |
+| `ANTHROPIC_DEFAULT_FABLE_MODEL` | `deepseek-flash[1m]` | Fable runs the main model too. |
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-flash[1m]` | Sonnet runs the main model. |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | Small background jobs, such as naming a session. |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | Subagents run on DeepSeek as well. |
@@ -145,6 +147,7 @@ The full guide is at https://haryai.com/en/docs/claude-code. Read it first if an
     "ANTHROPIC_AUTH_TOKEN": "<your HaryAI key>",
     "ANTHROPIC_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M4[1m]",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek-flash",
@@ -161,7 +164,7 @@ The full guide is at https://haryai.com/en/docs/claude-code. Read it first if an
 
 ## Claude Desktop
 
-Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek and MiniMax. Cowork and Code start on DeepSeek V4.1 Flash (`deepseek-flash`); the model menu lists `deepseek-flash` and `MiniMax-M4` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
+Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek, MiniMax and Kimi. Cowork and Code start on DeepSeek V4.1 Flash (`deepseek-flash`); the model menu lists `deepseek-flash`, `MiniMax-M4` and `kimi-k3.1-pro` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
 
 Guide: [DeepSeek in Claude Desktop](https://haryai.com/en/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
@@ -272,7 +275,7 @@ It stays usable for 6 months after you add it. Ask for more time if you need it.
 
 ### What happens when my balance runs out?
 
-Requests are refused with 403 `insufficient_user_quota` until you top up. HaryAI emails you when it runs low.
+Requests are refused with 402 `insufficient_user_quota` until you top up. HaryAI emails you when it runs low.
 
 ### Is there a rate limit?
 
@@ -289,7 +292,7 @@ No. Codex and Claude Code also write documents, edit spreadsheets and make slide
 | 401 | (empty) | Missing or invalid key (`Invalid token`) | Check the key on the account page |
 | 400 | `model_not_found` | The model name is not available to your account | Use a model name from the table above |
 | 503 | `model_not_found` | The model is available to you but can't be served right now | Retry later |
-| 403 | `insufficient_user_quota` | Balance too low for this request | Top up |
+| 402 | `insufficient_user_quota` | Balance too low for this request | Top up |
 | 429 | varies | The model provider is busy | Wait a few seconds and retry |
 | 5xx | varies | The model provider failed | Retry |
 
@@ -312,6 +315,6 @@ The message ends with `(request id: …)`. Send that id to support@haryai.com wh
 
 MIT. See [LICENSE](LICENSE).
 
-Prices as of 2026-12-23.
+Prices as of 2026-12-24.
 
-<!-- Generated on 2026-12-23 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
+<!-- Generated on 2026-12-24 from HaryAI's price catalog, its setup pages' source and https://haryai.com/docs/api.md. Don't edit by hand. -->
