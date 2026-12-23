@@ -161,7 +161,7 @@ The full guide is at https://haryai.com/en/docs/claude-code. Read it first if an
 
 ## Claude Desktop
 
-Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek and MiniMax. Cowork and Code start on DeepSeek V4.1 Flash (`deepseek-flash`); the model menu lists `deepseek-flash`, `deepseek-v4-pro` and `MiniMax-M4` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
+Claude Desktop only accepts Claude's model names, so it is set up through CC Switch, which maps them to DeepSeek and MiniMax. Cowork and Code start on DeepSeek V4.1 Flash (`deepseek-flash`); the model menu lists `deepseek-flash` and `MiniMax-M4` under their own names, to pick per chat. CC Switch passes the requests on from your computer, so leave it running while you use Claude Desktop. It doesn't change Claude Code.
 
 Guide: [DeepSeek in Claude Desktop](https://haryai.com/en/deepseek-claude?utm_source=github&utm_medium=readme&utm_campaign=deepseek-codex-claude-code).
 
